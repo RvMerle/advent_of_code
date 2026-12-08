@@ -35,7 +35,7 @@ def part2_single_line(line: str) -> int:
 
     prob = pulp.LpProblem("joltage_problem", pulp.LpMinimize)
     x = [
-        pulp.LpVariable(f"button_{i}", lowBound=0, cat=pulp.LpInteger)
+        prob.add_variable(f"button_{i}", lowBound=0, cat=pulp.LpInteger)
         for i in range(len(buttons))
     ]
 
@@ -46,10 +46,10 @@ def part2_single_line(line: str) -> int:
     for i, joltage in enumerate(joltages):
         prob += sum(x_i for x_i, button in zip(x, buttons) if i in button) == joltage
 
-    prob.solve(pulp.PULP_CBC_CMD(msg=False))
+    stats = prob.solve(pulp.COIN_CMD(msg=False))
 
-    if prob.status != pulp.LpStatusOptimal:
-        msg = f"Unable to solve this problem, status is {pulp.LpStatus[prob.status]}"
+    if stats.status != pulp.LpSolveStatus.Optimal:
+        msg = f"Unable to solve this problem, status is {stats.status_str}"
         raise RuntimeError(msg)
 
     return sum(int(v.varValue) for v in prob.variables() if v.varValue is not None)
