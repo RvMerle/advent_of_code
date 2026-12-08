@@ -11,4 +11,5 @@ dependencies = [
 ]
 
 [tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
 python_files = ["test.py", "test_*.py", "*_test.py"]
