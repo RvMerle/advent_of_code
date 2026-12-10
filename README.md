@@ -1,10 +1,10 @@
 # Advent of Code
 
-Python solutions for Advent of Code.
+Python solutions for Advent of Code 2025 and 2026.
 
 ## Where the code lives
 
-All 2025 solutions are in the 2025 folder (for example [`2025/day01/code.py`](2025/day01/code.py)). Each day is a small package containing:
+All 2025 and 2026 solutions are in the aoc2025 / aoc2026 folders (for example [`aoc2025/day01/code.py`](2025/day01/code.py)). Each day is a small package containing:
 
 - [`code.py`](2025/day01/code.py) - solution code
 - [`input.txt`](2025/day01/input.txt) - puzzle input
